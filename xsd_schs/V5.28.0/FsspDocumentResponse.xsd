@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:clt_ru="urn:customs.ru:CommonLeafTypes:5.10.0" xmlns:cat_ru="urn:customs.ru:CommonAggregateTypes:5.24.0" xmlns:CategoryCust="urn:customs.ru:Categories:3.0.0" xmlns:fssp_res="urn:customs.ru:Information:SQDocuments:FsspDocumentResponse:5.28.0" targetNamespace="urn:customs.ru:Information:SQDocuments:FsspDocumentResponse:5.28.0" elementFormDefault="qualified" version="5.28.0.0">
+	<xs:import namespace="urn:customs.ru:CommonAggregateTypes:5.24.0" schemaLocation="CommonAggregateTypesCust.xsd"/>
+	<xs:import namespace="urn:customs.ru:CommonLeafTypes:5.10.0" schemaLocation="CommonLeafTypesCust.xsd"/>
+	<xs:import namespace="urn:customs.ru:Categories:3.0.0" schemaLocation="CategoriesCust.xsd"/>
+	<xs:annotation>
+		<xs:documentation>Обращения, подаваемые в ФССП России, и результаты их рассмотрения</xs:documentation>
+	</xs:annotation>
+	<xs:element name="FsspDocumentResponse" type="fssp_res:FsspDocumentResponseType">
+		<xs:annotation>
+			<xs:documentation>Обращения, подаваемые в ФССП России, и результаты их рассмотрения</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="FsspDocumentResponseType">
+		<xs:annotation>
+			<xs:documentation>Обращения, подаваемые в ФССП России, и результаты их рассмотрения</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="cat_ru:BaseDocType">
+				<xs:sequence>
+					<xs:annotation>
+						<xs:documentation>Список вложений</xs:documentation>
+					</xs:annotation>
+					<xs:element name="ID" type="clt_ru:DocumentNumberType">
+						<xs:annotation>
+							<xs:documentation>Идентификатор квитанции на пакет документов</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ReferencedPackId" type="clt_ru:DocumentNumberType">
+						<xs:annotation>
+							<xs:documentation>Идентификатор исходного пакета документов отправителя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Date" type="CategoryCust:DateTimeCategoriesCust">
+						<xs:annotation>
+							<xs:documentation>Дата формирования</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ReceiptResult" type="fssp_res:ReceiptResultType">
+						<xs:annotation>
+							<xs:documentation>Состояние приема пакета документов</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="DocumentReceipt" type="fssp_res:DocumentReceiptType" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>Квитанция о приеме документа или сообщения о статусе документа
+                            </xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+				<xs:attribute name="DocumentModeID" type="clt_ru:DocumentModeIDType" use="required" fixed="1009424E">
+					<xs:annotation>
+						<xs:documentation>Идентификатор вида документа</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="DocumentReceiptType">
+		<xs:annotation>
+			<xs:documentation>Сведения о передаче документа</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="ID" type="clt_ru:DocumentNumberType">
+				<xs:annotation>
+					<xs:documentation>Идентификатор квитанции о приеме</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ReferencedDocumentId" type="clt_ru:DocumentNumberType">
+				<xs:annotation>
+					<xs:documentation>Идентификатор исходного документа отправителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ReceiptDate" type="CategoryCust:DateTimeCategoriesCust">
+				<xs:annotation>
+					<xs:documentation>Дата формирования</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ReceiptId" type="fssp_res:ReceiptIdType">
+				<xs:annotation>
+					<xs:documentation>Результат приема документа или сообщения о статусе документа</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="MessageText" type="fssp_res:Text1000Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Сообщение</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="ReceiptIdType">
+		<xs:annotation>
+			<xs:documentation>Результат приема документа
+            </xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:integer">
+			<xs:enumeration value="90">
+				<xs:annotation>
+					<xs:documentation>Подпись не прошла проверку</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="91">
+				<xs:annotation>
+					<xs:documentation>Документ не соответствует xsd-схеме</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="92">
+				<xs:annotation>
+					<xs:documentation>Ошибка форматно-логического контроля</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="93">
+				<xs:annotation>
+					<xs:documentation>Принят</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="94">
+				<xs:annotation>
+					<xs:documentation>Дубликат</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ReceiptResultType">
+		<xs:annotation>
+			<xs:documentation>Результат приема пакета</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="SUCCESS">
+				<xs:annotation>
+					<xs:documentation>Обработка завершена успешно</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="PARTIALLY">
+				<xs:annotation>
+					<xs:documentation>Обработка завершена с ошибками, данные обработаны частично</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="FAIL">
+				<xs:annotation>
+					<xs:documentation>Обработка завершилась с ошибкой, данные не обработаны</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Text1000Type">
+		<xs:annotation>
+			<xs:documentation>Строка длиной от 1 до 1000 символов</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="CategoryCust:TextCategoriesCust">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="1000"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

@@ -1,0 +1,929 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:cmtd="urn:customs.ru:Information:CustomsDocuments:CompareDT:5.28.0" xmlns:cat_ru="urn:customs.ru:CommonAggregateTypes:5.24.0" xmlns:clt_ru="urn:customs.ru:CommonLeafTypes:5.10.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:customs.ru:Information:CustomsDocuments:CompareDT:5.28.0" elementFormDefault="qualified" version="5.28.0.0">
+	<xs:import namespace="urn:customs.ru:CommonLeafTypes:5.10.0" schemaLocation="CommonLeafTypesCust.xsd"/>
+	<xs:import namespace="urn:customs.ru:CommonAggregateTypes:5.24.0" schemaLocation="CommonAggregateTypesCust.xsd"/>
+	<xs:annotation>
+		<xs:documentation>Результат сравнения ДТ c иными документами</xs:documentation>
+	</xs:annotation>
+	<xs:element name="CompareDT" type="cmtd:CompareDTType">
+		<xs:annotation>
+			<xs:documentation>Результат сравнения ДТ c иными документами</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="CompareDTType">
+		<xs:annotation>
+			<xs:documentation>Результат сравнения ДТ с ТД/уведомлением о прибытии</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="cat_ru:BaseDocType">
+				<xs:sequence>
+					<xs:element name="DTHead" type="cmtd:DTHeadType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Общие сведения по ДТ</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="TDHead" type="cmtd:TDHeadType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Общие сведения по ТД</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="PPHead" type="cmtd:PPHeadType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Общие сведения по уведомлению о прибытии</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="WHHead" type="cmtd:WHHeadType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Общие сведения из инворфмации о прибытии в ЗТК</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="DO1Head" type="cmtd:DO1HeadType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Общие сведения из ДО1</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="InvoiceHead" type="cmtd:InvoiceHeadType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Общие сведения из инвойсов</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="BOLHead" type="cmtd:BOLHeadType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Общие сведения из коносамента</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="GoodsTD" type="cmtd:GoodsInvType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>Товары в ТД</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="GoodsPP" type="cmtd:GoodsInvType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>Товары в уведомлении о прибытии</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="GoodsDO1" type="cmtd:GoodsInvType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>Товары в ДО1</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="GoodsInvoice" type="cmtd:GoodsInvType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>Товары в инвойсах</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="GoodsBOL" type="cmtd:GoodsInvType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>Товары в коносаментах</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+				<xs:attribute name="DocumentModeID" type="clt_ru:DocumentModeIDType" default="1061008E">
+					<xs:annotation>
+						<xs:documentation>Идентификатор вида документа</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="DTHeadType">
+		<xs:annotation>
+			<xs:documentation>Общие сведения по ДТ</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="cmtd:HeadType">
+				<xs:sequence>
+					<xs:element name="OriginCountryCode" type="clt_ru:CountryA2CodeType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Cтрана происхождения</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="XPathOrigin" type="clt_ru:FreeText500Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>XPath к Cтрана происхождения</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="DeliveryTermsStringCode" type="clt_ru:IncotermsDeliveryStringCodeType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Код условий поставки </xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="XPathTerms" type="clt_ru:FreeText500Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>XPath к Код условий поставки </xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="LocationDocId" type="clt_ru:CustomsCodeType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Свитетельство о регистрации в реестре местонахождения</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="xPathLocationDocId" type="clt_ru:FreeText500Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>xPath к  местонахождению</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TDHeadType">
+		<xs:annotation>
+			<xs:documentation>Общие сведения по транзитной декларации</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="cmtd:HeadType">
+				<xs:sequence>
+					<xs:element name="ConsigneeNameRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения наименования получателя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ConsigneeINNRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения ИНН получателя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ConsignorNameRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения отправителя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="DispatchCountryRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения страны отправления</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="TransportModeRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения вида транспорта</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="TransportMeansRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения транспортных средств</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="BorderRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения кода ТО на границе</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="LocationRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения кода ТО местонахождения</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="TotalGoodsRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения количества товаров</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="TotalPackageRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения количества мест</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="CostCodeRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения валюты счета</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="CostAmountRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения суммы по счету</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ContainerCountRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения количества контейнеров</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ContainerRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения номеров контейнеров</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Doc44Res" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения представленных документов</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="PPHeadType">
+		<xs:annotation>
+			<xs:documentation>Общие сведения по уведомлению о прибытии</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="cmtd:HeadType">
+				<xs:sequence>
+					<xs:element name="ConsigneeNameRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения наименования получателя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ConsigneeINNRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения ИНН получателя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ConsignorNameRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения отправителя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="DispatchCountryRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения страны отправления</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="TransportModeRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения вида транспорта</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="TransportMeansRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения транспортных средств</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="BorderRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения кода ТО на границе</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="TotalGoodsRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения количества товаров</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="CostCodeRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения валюты счета</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="CostAmountRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения суммы по счету</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ContainerCountRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения количества контейнеров</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ContainerRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения номеров контейнеров</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Doc44Res" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения представленных документов</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="WHHeadType">
+		<xs:annotation>
+			<xs:documentation>Общие сведения из инворфмации о прибытии в ЗТК</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="cmtd:HeadType">
+				<xs:sequence>
+					<xs:element name="TransportMeansRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения транспортных средств</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="LocationRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения кода ТО местонахождения</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="TotalGoodsRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения количества товаров</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ContainerCountRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения количества контейнеров</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ContainerRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения номеров контейнеров</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Doc44Res" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения представленных документов</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="InvoiceHeadType">
+		<xs:annotation>
+			<xs:documentation>Общие сведения по инвойсу</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="cmtd:HeadType">
+				<xs:sequence>
+					<xs:element name="OriginCountryCode" type="clt_ru:CountryA2CodeType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Cтрана происхождения</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="XPathOrigin" type="clt_ru:FreeText500Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>XPath к Cтрана происхождения</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="OriginRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения страны происхождения</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="DeliveryTermsStringCode" type="clt_ru:IncotermsDeliveryStringCodeType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Код условий поставки </xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="XPathTerms" type="clt_ru:FreeText500Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>XPath к Код условий поставки </xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="TermsRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения условий поставки</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ConsigneeNameRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения наименования получателя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ConsigneeINNRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения ИНН получателя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ConsignorNameRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения отправителя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="DispatchCountryRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения страны отправления</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="BOLHeadType">
+		<xs:annotation>
+			<xs:documentation>Общие сведения по коносаменту</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="cmtd:HeadType">
+				<xs:sequence>
+					<xs:element name="ConsigneeNameRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения наименования получателя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ConsigneeINNRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения ИНН получателя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ConsignorNameRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения отправителя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="DO1HeadType">
+		<xs:annotation>
+			<xs:documentation>Общие сведения по ДО1</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="cmtd:HeadType">
+				<xs:sequence>
+					<xs:element name="LocationDocId" type="clt_ru:DocumentNumberType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Свитетельство о регистрации в реестре местонахождения</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="xPathLocationDocId" type="clt_ru:FreeText500Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>xPath к  местонахождению</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="LocationDocIdRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения местонахождения</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ConsigneeNameRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения наименования получателя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ConsigneeINNRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения ИНН получателя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ConsignorNameRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения отправителя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="DispatchCountryRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения страны отправления</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="TransportModeRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения вида транспорта</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="TransportMeansRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения транспортных средств</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="LocationRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения кода ТО местонахождения</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="TotalGoodsRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения количества товаров</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="TotalPackageRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения количества мест</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="CostCodeRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения валюты счета</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="CostAmountRes" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения суммы по счету</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Doc44Res" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Результат сравнения представленных документов</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="Doc44VType">
+		<xs:annotation>
+			<xs:documentation>Документы гр 44 по видам</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="PresentedDocumentModeCode" type="clt_ru:CustomsDocumentCodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Код вида документа</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Doc44" type="cmtd:Doc44Type" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Документы </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DocscompareType">
+		<xs:annotation>
+			<xs:documentation>Сверяемые документы</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="DocNum" type="clt_ru:DocumentNumberType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Номер сверяемого документа</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="XPathINum" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>XPath к номеру документа</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DocGoods" type="cmtd:GoodsType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Товары  в группе</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GoodsInvType">
+		<xs:annotation>
+			<xs:documentation>Товары в документах</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="TNVDCode" type="clt_ru:GoodsNomenclatureCodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Код ТНВЭД 4-6 знаков</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Docscompare" type="cmtd:DocscompareType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Сгруппированные сверяемые документы</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="AllGross" type="clt_ru:QuantityBasisType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Вес брутто всего по документу</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="AllNet" type="clt_ru:QuantityBasisType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Вес нетто всего по документу</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="AllAmount" type="clt_ru:AmountType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Cтоимость всего по документу</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Goods_DT" type="cmtd:GoodsType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Товары в ДТ</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="AllGrossDT" type="clt_ru:QuantityBasisType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Вес брутто всего по товарам ДТ</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="AllNetDT" type="clt_ru:QuantityBasisType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Вес нетто всего по товарам ДТ</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="AllAmountDT" type="clt_ru:AmountType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Cтоимость всего по товарам в ДТ</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="GrossRes" type="clt_ru:Numeric1Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Результат сравнения веса брутто</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="NetRes" type="clt_ru:Numeric1Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Результат сравнения веса нетто</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="AmountRes" type="clt_ru:Numeric1Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Результат сравнения стоимости</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TNVDRes" type="clt_ru:Numeric1Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Результат сравнения кода ТНВЭД</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GoodsType">
+		<xs:annotation>
+			<xs:documentation>Товары в документе</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="GoodsNumeric" type="clt_ru:Count5Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Порядковый номер товара </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TNVDCode" type="clt_ru:GoodsNomenclatureCodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Код ТНВЭД</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="XPath" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>XPath к Код ТНВЭД</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="GrossWeight" type="clt_ru:QuantityBasisType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Вес товара брутто</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="XPathGross" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>XPath к Вес товара брутто</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="NetWeight" type="clt_ru:QuantityBasisType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Вес товара нетто</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="XPathNet" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>XPath к Вес товара нетто</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="InvoicedCost" type="clt_ru:AmountType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Cтоимость товара</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="XPathCost" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>XPath к Cтоимость товара</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="UConsigneeType">
+		<xs:annotation>
+			<xs:documentation>Получатель / Отправитель</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="ConsigneeName" type="clt_ru:NameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Наименование получателя / отправителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="XPathCN" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>XPath к наименование получателя / отправителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="INN" type="clt_ru:INNIDType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>ИНН получателя / отправителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="XPathINN" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>XPath к ИНН получателя / отправителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TransportMeansType">
+		<xs:annotation>
+			<xs:documentation>Транспортные средства</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="IdentifierDT" type="clt_ru:TransportMeansIDType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Номер транспортного средства</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="XPathIdDT" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>XPath к номер транспортного средства</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="HeadType">
+		<xs:annotation>
+			<xs:documentation>Общие сведения по документу</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="Consignee" type="cmtd:UConsigneeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Получатель </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Consignor" type="cmtd:UConsigneeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Отправитель </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="UCountry" type="cmtd:UCountryType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Страна отправления</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Transport" type="cmtd:TransportType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Транспорт и ТО</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Package" type="cmtd:PackageType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Товары и грузовые места</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Container" type="cmtd:ContainerType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Контейнеры</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Doc44VDT" type="cmtd:Doc44VType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Представленные документы (гр 44 и аналоги) </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ContainerIdentificatorType">
+		<xs:annotation>
+			<xs:documentation>Номера контейнеров</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="ContainerId" type="clt_ru:ContainerIdentityType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Номер контейнера</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="xPathContainerId" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>XPath к номер контейнера</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PackageType">
+		<xs:annotation>
+			<xs:documentation>Товары и грузовые места</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="TotalGoodsNumber" type="clt_ru:TransportMeansIDType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Всего товаров</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="xPathTotalGoodsNumber" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>XPath к всего товаров</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TotalPackageNumber" type="clt_ru:TransportMeansIDType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Всего грузовых мест</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="xPathTotalPackageNumber" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>xPath к всего грузовых мест</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CostDT" type="cmtd:UCostType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Сумма по счету </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ContainerType">
+		<xs:annotation>
+			<xs:documentation>Контейнеры</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="ContainerCount" type="clt_ru:Count5Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Всего контейнеров</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="xPathContainerCount" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>XPath к всего контейнеров</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ContainerIdentificator" type="cmtd:ContainerIdentificatorType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Номера контейнеров</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TransportType">
+		<xs:annotation>
+			<xs:documentation>Транспорт и ТО</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="TransportModeCode" type="clt_ru:TransportModeCodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Вид транспорта на границе</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="XpathTransportModeCode" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>xPath к транспорту на границе</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TransportMeans" type="cmtd:TransportMeansType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Транспортные средства</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="BorderCustomsCode" type="clt_ru:CustomsCodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Код ТО на границе</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="xPathBorderCustomsCode" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>xPath к код ТО на границе</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="LocationCustomsCode" type="clt_ru:CustomsCodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Код ТО местонахождения</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="xPathLocationCustomsCode" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>xPath к код ТО местонахождения</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="UCostType">
+		<xs:annotation>
+			<xs:documentation>Сумма по инвойсу </xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="ContractCurrencyCode" type="clt_ru:CurrencyA3CodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Код валюты суммы по счету</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="XPathCur" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>XPath к коду валюты </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TotalAmount" type="clt_ru:AmountType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Общая сумма по счету </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="XPathAmount" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>XPath к Общая сумма по счету</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="UCountryType">
+		<xs:annotation>
+			<xs:documentation>Страны</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="DispatchCountryCode" type="clt_ru:CountryA2CodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Страна отправления</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="XPathDisC" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>XPath к Страна отправления</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Doc44Type">
+		<xs:annotation>
+			<xs:documentation>Документы гр 44 </xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="PrDocumentNumberDT" type="clt_ru:DocumentNumberType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Номер документа </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="XPathNDT" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>XPath к Номер документа </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

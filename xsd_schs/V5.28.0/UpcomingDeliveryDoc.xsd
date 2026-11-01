@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:clt_ru="urn:customs.ru:CommonLeafTypes:5.10.0" xmlns:cat_ru="urn:customs.ru:CommonAggregateTypes:5.24.0" xmlns:RUSclt_ru="urn:customs.ru:RUSCommonLeafTypes:5.21.0" xmlns:udd="urn:customs.ru:Information:CustomsDocuments:UpcomingDeliveryDoc:5.27.0" targetNamespace="urn:customs.ru:Information:CustomsDocuments:UpcomingDeliveryDoc:5.27.0" elementFormDefault="qualified" attributeFormDefault="unqualified" version="5.27.0.0">
+	<xs:import namespace="urn:customs.ru:CommonLeafTypes:5.10.0" schemaLocation="CommonLeafTypesCust.xsd"/>
+	<xs:import namespace="urn:customs.ru:CommonAggregateTypes:5.24.0" schemaLocation="CommonAggregateTypesCust.xsd"/>
+	<xs:import namespace="urn:customs.ru:RUSCommonLeafTypes:5.21.0" schemaLocation="RUSCommonLeafTypes.xsd"/>
+	<xs:annotation>
+		<xs:documentation>Документ о предстоящей поставке товаров из стран ЕАЭС</xs:documentation>
+	</xs:annotation>
+	<xs:element name="UpcomingDeliveryDoc" type="udd:UpcomingDeliveryDocType">
+		<xs:annotation>
+			<xs:documentation>Документ о предстоящей поставке товаров из стран ЕАЭС</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="UpcomingDeliveryDocType">
+		<xs:annotation>
+			<xs:documentation>Документ о предстоящей поставке товаров из стран ЕАЭС</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="cat_ru:BaseDocType">
+				<xs:sequence>
+					<xs:element name="DoppRegNumber" type="clt_ru:DocumentNumberType">
+						<xs:annotation>
+							<xs:documentation>Номер ДОПП</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Declarant" type="udd:applicantType">
+						<xs:annotation>
+							<xs:documentation>Заявитель</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Consignor" type="udd:vendorType">
+						<xs:annotation>
+							<xs:documentation>Продавец</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Contract" type="udd:contractType" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>Договор</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Transporter" type="udd:transporterType">
+						<xs:annotation>
+							<xs:documentation>Перевозчик</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="RUTransportMeans" type="udd:vehicleType">
+						<xs:annotation>
+							<xs:documentation>Транспортное средство</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+				<xs:attribute name="DocumentModeID" type="clt_ru:DocumentModeIDType" use="required" fixed="1009422E">
+					<xs:annotation>
+						<xs:documentation>Идентификатор вида документа</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:annotation>
+		<xs:documentation>Локальные прикладные типы</xs:documentation>
+	</xs:annotation>
+	<xs:complexType name="applicantType">
+		<xs:annotation>
+			<xs:documentation>Заявитель</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="OrganizationName" type="RUSclt_ru:FreeText1000Type">
+				<xs:annotation>
+					<xs:documentation>Наименование заявителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="INN" type="clt_ru:INNIDType">
+				<xs:annotation>
+					<xs:documentation>ИНН ЮЛ/ИП</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="contractType">
+		<xs:annotation>
+			<xs:documentation>Контракт</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="GoodsTNVEDCode" type="clt_ru:CUGoodsNomenclatuerCodeType">
+				<xs:annotation>
+					<xs:documentation>Код ТН ВЭД ЕАЭС</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="GoodsDescription" type="RUSclt_ru:FreeText1000Type" maxOccurs="2">
+				<xs:annotation>
+					<xs:documentation>Наименование товара</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="OriginCountryCode" type="clt_ru:CountryA2CodeType">
+				<xs:annotation>
+					<xs:documentation>Код страны происхождения по ОКСМ</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="transporterType">
+		<xs:annotation>
+			<xs:documentation>Перевозчик</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="OrganizationName" type="RUSclt_ru:FreeText1000Type">
+				<xs:annotation>
+					<xs:documentation>Наименование перевозчика</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="INN" type="clt_ru:CodeVariable14Type">
+				<xs:annotation>
+					<xs:documentation>ИНН организации перевозчика</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="vehicleType">
+		<xs:annotation>
+			<xs:documentation>Транспортное средство</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="TransportIdentifier" type="clt_ru:Text50Type">
+				<xs:annotation>
+					<xs:documentation>Авто. Регистрационный номер</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TrailerPlateNumber1" type="clt_ru:Text50Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Авто. Рег. номер прицепа /полуприцепа</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TrailerPlateNumber2" type="clt_ru:Text50Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Авто. Рег. номер прицепа /полуприцепа</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="vendorType">
+		<xs:annotation>
+			<xs:documentation>Продавец</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="OrganizationName" type="RUSclt_ru:FreeText1000Type">
+				<xs:annotation>
+					<xs:documentation>Наименование продавца</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="INN" type="clt_ru:INNIDType">
+				<xs:annotation>
+					<xs:documentation>ИНН ЮЛ/ИП</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CountryA2Code" type="clt_ru:CountryA2CodeType">
+				<xs:annotation>
+					<xs:documentation>Код страны по ОКСМ</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

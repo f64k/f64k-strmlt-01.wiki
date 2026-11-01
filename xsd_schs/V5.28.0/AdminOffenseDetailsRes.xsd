@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:cat_ru="urn:customs.ru:CommonAggregateTypes:5.24.0" xmlns:clt_ru="urn:customs.ru:CommonLeafTypes:5.10.0" xmlns:aod="urn:customs.ru:Information:CustomsDocuments:AdminOffenseDetailsRes:5.25.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:customs.ru:Information:CustomsDocuments:AdminOffenseDetailsRes:5.25.0" elementFormDefault="qualified" version="5.25.0.0">
+	<xs:import namespace="urn:customs.ru:CommonLeafTypes:5.10.0" schemaLocation="CommonLeafTypesCust.xsd"/>
+	<xs:import namespace="urn:customs.ru:CommonAggregateTypes:5.24.0" schemaLocation="CommonAggregateTypesCust.xsd"/>
+	<xs:annotation>
+		<xs:documentation>Предоставление сведений об административных правонарушениях</xs:documentation>
+	</xs:annotation>
+	<xs:element name="AdminOffenseDetailsRes" type="aod:AdminOffenseDetailsResType">
+		<xs:annotation>
+			<xs:documentation>Предоставление сведений об административных правонарушениях</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="AdminOffenseDetailsResType">
+		<xs:annotation>
+			<xs:documentation>Предоставление сведений об административных правонарушениях</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="cat_ru:BaseDocType">
+				<xs:sequence>
+					<xs:element name="AdmResponseData" type="aod:AdmResponseDataType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>Сведения об административных правонарушениях</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+				<xs:attribute name="DocumentModeID" type="clt_ru:DocumentModeIDType" use="required" fixed="1009418E">
+					<xs:annotation>
+						<xs:documentation>Идентификатор вида документа</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:annotation>
+		<xs:documentation>Локальные прикладные типы</xs:documentation>
+	</xs:annotation>
+	<xs:complexType name="AdmResponseDataType">
+		<xs:annotation>
+			<xs:documentation>Запрос: Сведения о постановлении</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="SysRegionId" type="clt_ru:CodeVariable4Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Регион которому принадлежит материал (код региона)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SysRegionName" type="aod:NamingType100" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Регион которому принадлежит материал (наименование региона)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="UnicNumber" type="clt_ru:IdentityCardNumberType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Уникальный номер карточки АПН</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ExecutionState" type="clt_ru:CodeVariable10Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Состояние делопроизводства по нарушению (номер этапа)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ExecutionStateName" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Состояние делопроизводства по нарушению (наименование этапа)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="StatesHistory" type="aod:StatesHistoryType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>История состояний делопроизводства</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SuspendReason" type="clt_ru:Count3Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Основание приостановления исполнительного производства (код)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SuspendReasonName" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Основание приостановления исполнительного производства (наименование)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SuspendDate" type="clt_ru:DateCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата приостановления производства по делу</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="LicenseWithdrawalDate" type="clt_ru:DateCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата изъятия ВУ</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="AccountType" type="clt_ru:LetterIndicatorType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Вид учета</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="AppealInfo" type="clt_ru:FreeText250Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Информация по обжалованию</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SourceInfo" type="clt_ru:FreeText250Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Откуда пришло дело</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DestinationInfo" type="clt_ru:FreeText250Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Куда направлено дело</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DestinationDept" type="clt_ru:FreeText250Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Подразделение, куда направлено дело</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="UnifoId" type="clt_ru:FreeText250Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Идентификатор платежа в УНИФО</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ReceiptNumber" type="clt_ru:FreeText250Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Номер квитанции об оплате</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="BaseDocNumber" type="clt_ru:FreeText250Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Документ-основание</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="PaymentInfo" type="clt_ru:FreeText250Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Информация об оплате</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="PostIndex" type="aod:IdentifierCodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Почтовый индекс</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="KBK" type="clt_ru:CodeVariable20Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>КБК</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="MoreInfo" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Доп.информация</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Violation" type="aod:ViolationType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Информация о нарушении</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Intruder" type="aod:IntruderType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Информация о нарушителе</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Vehicle" type="aod:VehicleType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Информация о транспортном средстве</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Decree" type="aod:DecreeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Информация о постановлении</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="StatesHistoryType">
+		<xs:annotation>
+			<xs:documentation>История состояний делопроизводства</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="State" type="clt_ru:CodeVariable10Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Состояние делопроизводства по нарушению (номер этапа)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="StateName" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Состояние делопроизводства по нарушению (наименование этапа)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="BeginDate" type="clt_ru:DateCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата начала состояния</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="EndDate" type="clt_ru:DateCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата окончания состояния</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ViolationType">
+		<xs:annotation>
+			<xs:documentation>Информация о нарушении</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="DocType" type="clt_ru:CodeVariable2Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Тип первичного материала (код типа документа)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DocTypeName" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Тип первичного материала (наименование типа документа)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DocNumber" type="clt_ru:IdentityCardNumberType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Серия и номер первичного материала</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DocDate" type="clt_ru:DateCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата составления первичного материала</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DocPlace" type="clt_ru:FreeText250Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Место составления первичного материала</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="BreachDate" type="clt_ru:DateCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата нарушения</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="BreachTime" type="clt_ru:TimeCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Время нарушения</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="BreachPlace" type="clt_ru:FreeText250Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Место нарушения</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CoordinateNorth" type="clt_ru:FreeText250Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Координаты места нарушения (сев.широта)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CoordinateEast" type="clt_ru:FreeText250Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Координаты места нарушения (вост.долгота)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="KoapText" type="clt_ru:FreeText250Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Статья КоАП и состав правонарушения (номер статьи)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="KoapTextContent" type="clt_ru:Text3MB" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Статья КоАП и состав правонарушения (содержание статьи)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Department" type="clt_ru:CodeVariable7Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Подразделение, выявившее нарушение (код подразделения)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DepartmentName" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Подразделение, выявившее нарушение (наименование подразделения)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="OfficialCode" type="clt_ru:CodeVariable4Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Должностное лицо, выявившее нарушение (код сотрудника)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="OfficialFIO" type="clt_ru:NameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Должностное лицо, выявившее нарушение (ФИО сотрудника)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="RegNumberFrom" type="clt_ru:IdentityCardNumberType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Серия и номер протокола, полученного из другого региона</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="RegionWhere" type="clt_ru:CodeVariable4Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Регион, куда отправлен протокол (код региона)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="RegionWhereName" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Регион, куда отправлен протокол (наименование региона)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="NSN" type="clt_ru:CodeVariable2Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Наркотическое опьянение</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="NSA" type="clt_ru:CodeVariable20Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Промилле</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IntruderType">
+		<xs:annotation>
+			<xs:documentation>Информация о нарушителе</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="DriveLicenseNumber" type="clt_ru:CodeVariable10Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Серия и номер ВУ (временного разрешения) нарушителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Lastname" type="clt_ru:NameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Фамилия нарушителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Firstname" type="clt_ru:NameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Имя нарушителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Middlename" type="clt_ru:NameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Отчество нарушителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="BirthDate" type="clt_ru:DateCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата рождения нарушителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="BirthPlace" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Место рождения нарушителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CitizenshipCode" type="clt_ru:CodeVariable10Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Гражданство нарушителя (код страны)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CitizenshipName" type="aod:NamingType200" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Гражданство нарушителя (наименование страны)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Country" type="clt_ru:CodeVariable4Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Страна места регистрации (регистрации юридического лица) нарушителя (код страны)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CountryName" type="aod:NamingType100" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Страна места регистрации (регистрации юридического лица) нарушителя (наименование страны)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Region" type="clt_ru:CodeVariable4Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Регион места регистрации (код региона)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="RegionName" type="aod:NamingType100" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Регион места регистрации (наименование региона)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="District" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Район места регистрации нарушителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="PostCode" type="aod:IdentifierCodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Код почтового отделения района места регистрации</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="City" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Населенный пункт места регистрации</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="StreetHouse" type="aod:NamingType200" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Название улицы и дома места регистрации</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Building" type="clt_ru:CodeVariable5Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Корпус места регистрации</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Apartment" type="clt_ru:CodeVariable7Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Квартира места регистрации</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Phone" type="clt_ru:PhoneNumberType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Телефон нарушителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="WorkPlace" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Место работы нарушителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Subject" type="clt_ru:LetterIndicatorType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Субъект правонарушения (код субъекта)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SubjectName" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Субъект правонарушения (наименование субъекта)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="INN" type="clt_ru:INNIDType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>ИНН</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="KPP" type="clt_ru:KPPCodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>КПП</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="VehicleType">
+		<xs:annotation>
+			<xs:documentation>Информация о транспортном средстве</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="BrandModel" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Марка, модель ТС</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="RegNo" type="aod:IdentifierCodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Государственный регистрационный номер (ГРН)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Category" type="aod:IdentifierCodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Категория ТС</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="OwnerCategory" type="clt_ru:LetterIndicatorType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Категория владельца (код категории)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="OwnerCategoryName" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Категория владельца (наименование категории)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DecreeType">
+		<xs:annotation>
+			<xs:documentation>Информация о постановлении</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="TypeCode" type="clt_ru:CodeVariable2Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Тип постановления (определения) (код типа)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TypeName" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Тип постановления (определения) (наименование типа)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SerNum" type="aod:IdentifierCodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Серия и номер постановления</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Date" type="clt_ru:DateCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата вынесения постановления</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="WhoDecided" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Кем вынесено постановление</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Department" type="clt_ru:CodeVariable7Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Подразделение ГИБДД, вынесшее постановление (код подразделения)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DepartmentName" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Подразделение ГИБДД, вынесшее постановление (наименование подразделения)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="InspectorId" type="clt_ru:CodeVariable10Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Должностное лицо ГИБДД, вынесшее постановление (код сотрудника)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="InspectorName" type="clt_ru:NameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Должностное лицо ГИБДД, вынесшее постановление (ФИО сотрудника)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DecisionTypeCode" type="clt_ru:CodeVariable2Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Вид административного наказания (код вида)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DecisionTypeName" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Вид административного наказания (наименование вида)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Sum" type="aod:IdentifierCodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Размер штрафа (если применен)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Deprivation" type="clt_ru:CodeVariable2Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Срок лишения права управления в мес. (если применен)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="StopReason" type="clt_ru:Count3Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Основание прекращения производства по делу (код статьи)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ReasonNum" type="clt_ru:FreeText250Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Основание прекращения производства по делу (номер статьи)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="LawDate" type="clt_ru:DateCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата вступления постановления в законную силу</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="State" type="clt_ru:Count3Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Состояние исполнения постановления</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="EndDate" type="clt_ru:DateCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата окончания исполнения постановления</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="LawOrgan" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Кем вынесено постановление (судебный участок)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="RefereePosition" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Должность вынесшего постановление</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="RefereeRank" type="clt_ru:ShortNameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Звание вынесшего постановление</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="RefereeName" type="clt_ru:NameType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>ФИО вынесшего постановление</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="UIN" type="clt_ru:FreeText250Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>УИН</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="NamingType100">
+		<xs:annotation>
+			<xs:documentation>Наименование субъекта. До 100 символов. Текстовый</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="100"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="NamingType200">
+		<xs:annotation>
+			<xs:documentation>Наименование субъекта. До 200 символов. Текстовый</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="200"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="IdentifierCodeType">
+		<xs:annotation>
+			<xs:documentation>Идентификационные и регистрационные коды. До 100 символов.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="100"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

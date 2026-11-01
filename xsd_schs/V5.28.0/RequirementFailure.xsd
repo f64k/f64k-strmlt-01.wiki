@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:cat_ru="urn:customs.ru:CommonAggregateTypes:5.24.0" xmlns:clt_ru="urn:customs.ru:CommonLeafTypes:5.10.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:R_F="urn:customs.ru:Information:CustomsDocuments:RequirementFailure:5.28.0" targetNamespace="urn:customs.ru:Information:CustomsDocuments:RequirementFailure:5.28.0" elementFormDefault="qualified" version="5.28.0.0">
+	<xs:import namespace="urn:customs.ru:CommonLeafTypes:5.10.0" schemaLocation="CommonLeafTypesCust.xsd"/>
+	<xs:import namespace="urn:customs.ru:CommonAggregateTypes:5.24.0" schemaLocation="CommonAggregateTypesCust.xsd"/>
+	<xs:annotation>
+		<xs:documentation>Информационное сообщение о невыполнении требования операций с товарами</xs:documentation>
+	</xs:annotation>
+	<xs:element name="RequirementFailure" type="R_F:RequirementFailureType">
+		<xs:annotation>
+			<xs:documentation>Информационное сообщение о невыполнении требования операций с товарами</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="RequirementFailureType">
+		<xs:annotation>
+			<xs:documentation>Информационное сообщение о невыполнении требования операций с товарами</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="cat_ru:BaseDocType">
+				<xs:sequence>
+					<xs:element name="CustDocNumber" type="R_F:CustDocNumberType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Номер таможенного документа, по которому необходимо произвести осмотр/досмотр товаров</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Requirement" type="R_F:RequirementType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>Требование</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Comment" type="clt_ru:FreeText500Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Комментарии</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+				<xs:attribute name="DocumentModeID" type="clt_ru:DocumentModeIDType" default="1051051E">
+					<xs:annotation>
+						<xs:documentation>Идентификатор вида документа</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="DocNumberType">
+		<xs:annotation>
+			<xs:documentation>Регистрационный номер таможенного документа</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="cat_ru:GTDIDType">
+				<xs:sequence>
+					<xs:element name="AddNumber" type="clt_ru:CodeVariable2Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Дополнительная составляющая номера </xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="ReestrNumType">
+		<xs:annotation>
+			<xs:documentation>Номер документа из реестра ЭГ/МПО</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="CustomsCode" type="clt_ru:CustomsCodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Код таможенного органа, зарегистрировавшего реестр</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="RegistrationDate" type="clt_ru:DateCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата регистрации реестра </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ReestrNumber" type="clt_ru:CodeVariable14Type">
+				<xs:annotation>
+					<xs:documentation>Порядковый номер реестра </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="RequirementType">
+		<xs:annotation>
+			<xs:documentation>Требование</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="DocKind" type="clt_ru:Numeric1Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Тип требования: 1 - Требование о предъявлении товаров ; 2 - Требование о проведении грузовых и иных операций </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DocName" type="clt_ru:Text150Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Наименование типа требования </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="OperationDirect" type="clt_ru:DateTimeCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата и время требования</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Limit" type="clt_ru:DateTimeCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Назначенный срок</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="IgnoreDate" type="clt_ru:DateTimeCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата и время внесения записи о невыполнении требования</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CustDocNumberType">
+		<xs:annotation>
+			<xs:documentation>Регистрационный номер таможенного документа</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:choice minOccurs="0">
+				<xs:element name="DTRegNum" type="R_F:DocNumberType">
+					<xs:annotation>
+						<xs:documentation>Регистрационный номер ДТ/Заявления/ТД/Уведомления о прибытии/ ДО-1/ описи / ПТД</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="ReestrNum" type="R_F:ReestrNumType">
+					<xs:annotation>
+						<xs:documentation>Номер реестра ЭГ/МПО</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="OtherDoc" type="cat_ru:DocumentBaseType">
+					<xs:annotation>
+						<xs:documentation>Сведения об ином документе</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:choice>
+			<xs:element name="RegDateTime" type="clt_ru:DateTimeCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата и время регистрации таможенного документа</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TypeDoc" type="clt_ru:CodeVariable5Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Тип документа основания: DT - ДТ, ZVT - ЗВТ, ARR - уведомление о прибытииб TD - транзитная декларация, DO - ДО1, OP - опись документов ВХ, PTDEG - ПТДЭГ, DTEG - ДТЭГ, PTD - пассажирская декларация</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

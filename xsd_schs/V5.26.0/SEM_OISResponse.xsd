@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:clt_ru="urn:customs.ru:CommonLeafTypes:5.10.0" xmlns:cat_ru="urn:customs.ru:CommonAggregateTypes:5.24.0" xmlns:sem_cat="urn:customs.ru:Information:SEMDocuments:SEMCommonAggregateTypes:5.24.0" xmlns:catESAD_cu="urn:customs.ru:CUESADCommonAggregateTypesCust:5.24.0" xmlns:cltESAD_cu="urn:customs.ru:CUESADCommonLeafTypes:5.17.0" xmlns:ois_resp="urn:customs.ru:Information:CustomsDocuments:SEM_OISResponse:5.26.0" targetNamespace="urn:customs.ru:Information:CustomsDocuments:SEM_OISResponse:5.26.0" elementFormDefault="qualified" attributeFormDefault="unqualified" version="5.26.0.0">
+	<xs:import namespace="urn:customs.ru:CUESADCommonAggregateTypesCust:5.24.0" schemaLocation="CUESADCommonAggregateTypesCust.xsd"/>
+	<xs:import namespace="urn:customs.ru:CUESADCommonLeafTypes:5.17.0" schemaLocation="CUESADCommonLeafTypesCust.xsd"/>
+	<xs:import namespace="urn:customs.ru:CommonLeafTypes:5.10.0" schemaLocation="CommonLeafTypesCust.xsd"/>
+	<xs:import namespace="urn:customs.ru:CommonAggregateTypes:5.24.0" schemaLocation="CommonAggregateTypesCust.xsd"/>
+	<xs:import namespace="urn:customs.ru:Information:SEMDocuments:SEMCommonAggregateTypes:5.24.0" schemaLocation="SEMCommonAggregateTypesCust.xsd"/>
+	<xs:annotation>
+		<xs:documentation>Сервис ОИС - выходные данные</xs:documentation>
+	</xs:annotation>
+	<xs:element name="SEM_OISResponse" type="ois_resp:SEM_OISResponseType"/>
+	<xs:complexType name="SEM_OISResponseType">
+		<xs:annotation>
+			<xs:documentation>Объекты интеллектуальной собственности</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="cat_ru:BaseDocType">
+				<xs:sequence>
+					<xs:element name="Status" type="clt_ru:FreeText250Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Состояние отработки</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Goods" type="ois_resp:ResultOISGoodsType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>Информация о товарах ДТ</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ActInspection" type="ois_resp:ActInspectionType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>Сведения об актах таможенного досмотра</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Sertif" type="ois_resp:SertifType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>Сведения из Декларации о соответствии/ Сертификата соответствия</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Marking" type="ois_resp:MarkingType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>Cведения о маркировке</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Drug" type="ois_resp:DrugType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>Cведения о лекарственных средствах</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+				<xs:attribute name="DocumentModeID" type="clt_ru:DocumentModeIDType" use="required" fixed="1030004E">
+					<xs:annotation>
+						<xs:documentation>Идентификатор вида документа</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:annotation>
+		<xs:documentation>Локальные прикладные типы</xs:documentation>
+	</xs:annotation>
+	<xs:complexType name="ResultOISGoodsType">
+		<xs:annotation>
+			<xs:documentation>Информация о товарах. В случае отсутствия информация по товарам не найдена</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="sem_cat:ResultGoodsType">
+				<xs:sequence>
+					<xs:element name="MessageDoc" type="clt_ru:FreeText250Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Сообщение о наличии/ отсутствии кодов разрешительных документов</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="MessageIP" type="clt_ru:FreeText250Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Сообщение о наличии/ отсутствии буквы "И" при наличии декларируемого товара в Реестре ОИС</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="MessageTov" type="clt_ru:FreeText250Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Сообщение о совпадении заявленных сведений о товаре с данными из Реестра ОИС, но с отличием в наименовании товара -&gt;с пометкой о том, что товары для данного товарного знака в таможенном Реестре заявлены другие.</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="OISs" type="sem_cat:OISsType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>Набор ОИС</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="ActInspectionType">
+		<xs:annotation>
+			<xs:documentation>Сведения из акта таможенного досмотра</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="ActNumber" type="cat_ru:GTDID6Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Номер акта таможенного досмотра (осмотра)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Goods" type="ois_resp:GoodsType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Товары</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SertifType">
+		<xs:annotation>
+			<xs:documentation>Сведения из Декларации о соответствии/ Сертификата соответствия</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="RegistrationNumber" type="ois_resp:RegistrationNumberType">
+				<xs:annotation>
+					<xs:documentation>Регистрационный номер</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Goods" type="ois_resp:GoodsType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Товары</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DrugType">
+		<xs:annotation>
+			<xs:documentation>Сведения о лекарственном средстве</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="RegistrationNumber" type="ois_resp:RegistrationNumberType">
+				<xs:annotation>
+					<xs:documentation>Регистрационный номер</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DrugGoods" type="ois_resp:DrugGoodsType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Товары</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="MarkingType">
+		<xs:annotation>
+			<xs:documentation>Cведения о маркировке</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="GoodsNumeric" type="clt_ru:Count5Type" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Номер товара ДТ по порядку</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="GoodsMarking" type="ois_resp:GoodsMarkingType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Сведения о коде маркировки</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="RegistrationNumberType">
+		<xs:annotation>
+			<xs:documentation>Регистрационный номер</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="SertifNumber" type="clt_ru:DocumentNumberType">
+				<xs:annotation>
+					<xs:documentation>Номер документа</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CustomsCountryCode" type="clt_ru:CountryA2CodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Код государства члена Евразийского экономического союза</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GoodsType">
+		<xs:annotation>
+			<xs:documentation>Товары документа</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="GoodsNumeric" type="clt_ru:Count5Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Номер товара по порядку</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="GoodsDescription" type="ois_resp:MarkUpExType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Размеченное описание товара</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="IPObjectRegistryNum" type="catESAD_cu:IPObjectRegistryNumType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Регистрационный номер объекта интеллектуальной собственности по реестру объектов интеллектуальной  собственности</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Manufacturer" type="ois_resp:MarkUpExType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Размеченное наименование производителя (изготовителя) товара</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TradeMark" type="ois_resp:MarkUpExType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Размеченное наименование товарного знака, объекта авторского права, смежных прав, патента  и т.д. </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DocOISs" type="ois_resp:DocOISsType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Набор ОИС</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DrugGoodsType">
+		<xs:annotation>
+			<xs:documentation>Товары лекарственных средств</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="GoodsNumeric" type="clt_ru:Count5Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Номер позиции</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ChemistryName" type="ois_resp:MarkUpExType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Размеченное международное непатентованное или группировочное, или химическое наименование лекарственного препарата</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TradeName" type="ois_resp:MarkUpExType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Размеченное торговое наименование </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Manufacturer" type="ois_resp:MarkUpExType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Размеченное наименование производителя (изготовителя) товара</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DocOISs" type="ois_resp:DocOISsType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Набор ОИС</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GoodsMarkingType">
+		<xs:annotation>
+			<xs:documentation>Сведения о коде маркировки</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="IdentifacationMeansUnitCharacterValueId" type="cltESAD_cu:CodeVariable100Type" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Идентификатор маркированного товара</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ProductName" type="ois_resp:MarkUpExType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Размеченное наименование продукции</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="IPObjectRegistryNum" type="catESAD_cu:IPObjectRegistryNumType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Регистрационный номер объекта интеллектуальной собственности по реестру объектов интеллектуальной  собственности</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TradeMark" type="ois_resp:MarkUpExType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Размеченное наименование товарного знака, объекта авторского права, смежных прав, патента  и т.д. </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DocOISs" type="ois_resp:DocOISsType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Набор ОИС</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="MarkUpExType">
+		<xs:annotation>
+			<xs:documentation>Размеченный текст</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="sem_cat:MarkUpType">
+				<xs:sequence>
+					<xs:element name="OwnerSign" type="clt_ru:IndicatorType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Признак релевантности с правообладателем ОИС</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="DescriptionSign" type="clt_ru:IndicatorType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Признак релевантности с  описанием ОИС</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="TradeMarkSign" type="clt_ru:IndicatorType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Признак релевантности с  торговой маркой ОИС</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="DocOISsType">
+		<xs:annotation>
+			<xs:documentation>Объект интеллектуальной собственности</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="sem_cat:OISsType">
+				<xs:sequence>
+					<xs:element name="SourceSign" type="clt_ru:Numeric1Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Тип источника сведений: 1 - ТРОИС, 2 - Роспатент, 3 - Ex-officio</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+</xs:schema>

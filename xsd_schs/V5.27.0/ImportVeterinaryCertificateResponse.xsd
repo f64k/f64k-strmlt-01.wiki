@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:cat_ru="urn:customs.ru:CommonAggregateTypes:5.24.0" xmlns:clt_ru="urn:customs.ru:CommonLeafTypes:5.10.0" xmlns:verc="urn:customs.ru:Information:SertifDocuments:ImportVeterinaryCertificateResponse:5.27.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:customs.ru:Information:SertifDocuments:ImportVeterinaryCertificateResponse:5.27.0" elementFormDefault="qualified" version="5.27.0.0">
+	<xs:import namespace="urn:customs.ru:CommonLeafTypes:5.10.0" schemaLocation="CommonLeafTypesCust.xsd"/>
+	<xs:import namespace="urn:customs.ru:CommonAggregateTypes:5.24.0" schemaLocation="CommonAggregateTypesCust.xsd"/>
+	<xs:annotation>
+		<xs:documentation>Ответ на запрос запрос импортного ветеринарного сертификата по реквизитам документа</xs:documentation>
+	</xs:annotation>
+	<xs:element name="ImportVeterinaryCertificateResponse" type="verc:ImportVeterinaryCertificateResponseType">
+		<xs:annotation>
+			<xs:documentation>Ответ на запрос запрос импортного ветеринарного сертификата по реквизитам документа</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="ImportVeterinaryCertificateResponseType">
+		<xs:annotation>
+			<xs:documentation>Ответ на запрос запрос импортного ветеринарного сертификата по реквизитам документа</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="cat_ru:BaseDocType">
+				<xs:sequence>
+					<xs:element name="conversationInfo" type="clt_ru:DocumentIDType">
+						<xs:annotation>
+							<xs:documentation>Информация о взаимодействии (Сведения о состоянии цепочки обмена сообщениями)</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="responseCode" type="clt_ru:Text40Type">
+						<xs:annotation>
+							<xs:documentation>Код ответа сервера</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="importCertificateCount" type="clt_ru:Quantity8Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Количество импортных ветеринарных сертификатов</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="importCertificate" type="verc:importCertificateType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Импортный ветеринарный сертификат</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+				<xs:attribute name="DocumentModeID" type="clt_ru:DocumentModeIDType" use="required" fixed="1009420E">
+					<xs:annotation>
+						<xs:documentation>Идентификатор вида документа</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:annotation>
+		<xs:documentation>Локальные прикладные типы</xs:documentation>
+	</xs:annotation>
+	<xs:complexType name="importCertificateType">
+		<xs:annotation>
+			<xs:documentation>Импортный сертификат</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="importCertificateNumber" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Номер импортного ветеринарного сертификата</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="importCertificateDate" type="xs:date" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата импортного ветеринарного сертификата</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="issueCountryCode" type="clt_ru:CountryA2CodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Страна, уполномоченный орган которой выдал ветеринарный сертификат</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="referenceId" type="clt_ru:FreeText500Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Ссылка или идентификатор файла с содержимым сертификата</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="binaryData" type="verc:binaryDataType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Содержимое файла в формате base64</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="binaryDataType">
+		<xs:annotation>
+			<xs:documentation>Приложенный файл</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="FileName" type="clt_ru:FreeText250Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Наименование файла</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="FileContent" type="clt_ru:Text3MB" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Содержимое файла в формате Base64</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

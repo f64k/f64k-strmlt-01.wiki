@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:cat_ru="urn:customs.ru:CommonAggregateTypes:5.24.0" xmlns:clt_ru="urn:customs.ru:CommonLeafTypes:5.10.0" xmlns:cltESAD_cu="urn:customs.ru:CUESADCommonLeafTypes:5.17.0" xmlns:RUScat_ru="urn:customs.ru:RUSCommonAggregateTypes:5.24.0" xmlns:fgr="urn:customs.ru:Information:SQDocuments:FtsGoodsReleaseMarkResorh:5.26.0" targetNamespace="urn:customs.ru:Information:SQDocuments:FtsGoodsReleaseMarkResorh:5.26.0" elementFormDefault="qualified" version="5.26.0.0">
+	<xs:import namespace="urn:customs.ru:CommonAggregateTypes:5.24.0" schemaLocation="CommonAggregateTypesCust.xsd"/>
+	<xs:import namespace="urn:customs.ru:CommonLeafTypes:5.10.0" schemaLocation="CommonLeafTypesCust.xsd"/>
+	<xs:import namespace="urn:customs.ru:CUESADCommonLeafTypes:5.17.0" schemaLocation="CUESADCommonLeafTypesCust.xsd"/>
+	<xs:import namespace="urn:customs.ru:RUSCommonAggregateTypes:5.24.0" schemaLocation="RUSCommonAggregateTypes.xsd"/>
+	<xs:annotation>
+		<xs:documentation>Сведения из ЕАИС ТО о выпущенных маркированных товарах</xs:documentation>
+	</xs:annotation>
+	<xs:element name="FtsGoodsReleaseMarkResorh" type="fgr:FtsGoodsReleaseMarkResorhType">
+		<xs:annotation>
+			<xs:documentation>Сведения из ЕАИС ТО о выпущенных маркированных товарах ДТ УОРХ</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="FtsGoodsReleaseMarkResorhType">
+		<xs:annotation>
+			<xs:documentation>Сведения из ЕАИС ТО о выпущенных маркированных товарах ДТ УОРХ</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="cat_ru:BaseDocType">
+				<xs:sequence>
+					<xs:element name="ReqDate" type="clt_ru:DateTimeCustType">
+						<xs:annotation>
+							<xs:documentation>Время и дата запроса / ответа</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="GoodsRelease" type="fgr:GoodsReleaseType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Выпущенные ДТ</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="CodeResult" type="clt_ru:CodeVariable2Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Код обработки запроса</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Result" type="clt_ru:FreeText500Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Описание результатов обработки</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+				<xs:attribute name="DocumentModeID" type="clt_ru:DocumentModeIDType" use="required" fixed="1009416E">
+					<xs:annotation>
+						<xs:documentation>Идентификатор вида документа</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:annotation>
+		<xs:documentation>Локальные прикладные типы</xs:documentation>
+	</xs:annotation>
+	<xs:complexType name="GoodsReleaseType">
+		<xs:annotation>
+			<xs:documentation>Выпущенные ДТ</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="GTDNumber" type="cat_ru:GTDIDType">
+				<xs:annotation>
+					<xs:documentation>Регистрационный номер ДТ</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Goods" type="fgr:GoodsType" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Товары ДТ</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DecisionCode" type="clt_ru:Code2Type">
+				<xs:annotation>
+					<xs:documentation>Код решения таможенного органа</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DateInf" type="clt_ru:DateCustType">
+				<xs:annotation>
+					<xs:documentation>Дата решения</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DataSved" type="clt_ru:DateCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата внесения сведений</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GoodsType">
+		<xs:annotation>
+			<xs:documentation>Товары ДТ</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="GoodsNumeric" type="clt_ru:Count3Type">
+				<xs:annotation>
+					<xs:documentation>Номер товара по ДТ</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CIMQuantity" type="cltESAD_cu:Quantity10Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Общее количество кодов идентификации, содержащихся в средствах идентификации, нанесенных на каждую единицу товара, или на товарный ярлык или потребительскую упаковку (а в случае ее отсутствия – на первичную упаковку)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="IdentificationMeansDetails" type="fgr:IdentificationMeansDetailsType" minOccurs="0" maxOccurs="4">
+				<xs:annotation>
+					<xs:documentation>Перечень идентификационных номеров (идентификаторов) контрольных (идентификационных) знаков</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="PermitDoc" type="RUScat_ru:DocBaseV4Type" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Сведения о разрешительных документах</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DecisionCode" type="clt_ru:Code2Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Код решения таможенного органа</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DateInf" type="clt_ru:DateCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата решения</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IdentificationMeansItemDetailsType">
+		<xs:annotation>
+			<xs:documentation>Сведения, размещенные на средстве идентификации</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="IdentificationMeansKindCode" type="clt_ru:Code3Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Код вида средства идентификации, содержащего код идентификации</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="IdentificationMeansDataUnitDetails" type="fgr:IdentificationMeansDataUnitDetailsType" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Символьное представление блока информации, содержащейся в коде идентификации</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IdentificationMeansDataUnitDetailsType">
+		<xs:annotation>
+			<xs:documentation>Символьное представление блока информации, содержащейся в коде идентификации</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="AIId" type="cltESAD_cu:AIIdType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Цифровой идентификатор применения блока информации, содержащейся в коде идентификации</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="IdentifacationMeansUnitCharacterValueId" type="cltESAD_cu:CodeVariable100Type">
+				<xs:annotation>
+					<xs:documentation>Значение блока информации, содержащейся в коде идентификации, представленное в виде последовательности символов</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IdentificationMeansDetailsType">
+		<xs:annotation>
+			<xs:documentation>Сведения о средствах идентификации</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="AggregationKindCode" type="clt_ru:LetterIndicatorType">
+				<xs:annotation>
+					<xs:documentation>Код уровня маркировки в соответствии со справочником уровней маркировки</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="IdentificationMeansItemDetails" type="fgr:IdentificationMeansItemDetailsType" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Сведения о коде идентификации</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

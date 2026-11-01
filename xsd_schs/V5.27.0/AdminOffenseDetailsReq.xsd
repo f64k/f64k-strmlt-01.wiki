@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:cat_ru="urn:customs.ru:CommonAggregateTypes:5.24.0" xmlns:clt_ru="urn:customs.ru:CommonLeafTypes:5.10.0" xmlns:aod="urn:customs.ru:Information:CustomsDocuments:AdminOffenseDetailsReq:5.25.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:customs.ru:Information:CustomsDocuments:AdminOffenseDetailsReq:5.25.0" elementFormDefault="qualified" version="5.25.0.0">
+	<xs:import namespace="urn:customs.ru:CommonLeafTypes:5.10.0" schemaLocation="CommonLeafTypesCust.xsd"/>
+	<xs:import namespace="urn:customs.ru:CommonAggregateTypes:5.24.0" schemaLocation="CommonAggregateTypesCust.xsd"/>
+	<xs:annotation>
+		<xs:documentation>Запрос на предоставление сведений об административных правонарушениях</xs:documentation>
+	</xs:annotation>
+	<xs:element name="AdminOffenseDetailsReq" type="aod:AdminOffenseDetailsReqType">
+		<xs:annotation>
+			<xs:documentation>Запрос на предоставление сведений об административных правонарушениях</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="AdminOffenseDetailsReqType">
+		<xs:annotation>
+			<xs:documentation>Запрос на предоставление сведений об административных правонарушениях</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="cat_ru:BaseDocType">
+				<xs:sequence>
+					<xs:element name="InitiatorMnemonic" type="clt_ru:FreeText250Type" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>Мнемоника контрагента</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="UnicNumber" type="clt_ru:IdentityCardNumberType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>Уникальный номер карточки АПН</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Decree" type="aod:DecreeType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Запрос: Сведения о постановлении</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="VehicleRegno" type="clt_ru:IdentityCardNumberType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Государственный регистрационный номер (ГРН)</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Person" type="aod:PersonType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Запрос: сведения о нарушителе физическом лице</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Entity" type="aod:EntityType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Запрос: сведения о нарушителе юридическом лице</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="StagesHistory" type="clt_ru:IndicatorType" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Выгружать историю этапов делопроизводства</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Reason" type="aod:FreeText2000Type" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Основание запроса</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+				<xs:attribute name="DocumentModeID" type="clt_ru:DocumentModeIDType" use="required" fixed="1009417E">
+					<xs:annotation>
+						<xs:documentation>Идентификатор вида документа</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:annotation>
+		<xs:documentation>Локальные прикладные типы</xs:documentation>
+	</xs:annotation>
+	<xs:complexType name="DecreeType">
+		<xs:annotation>
+			<xs:documentation>Запрос: Сведения о постановлении</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="SerNum" type="aod:DocumentNumberType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Серия и номер постановления</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Date" type="clt_ru:DateCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата вынесения постановления</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PersonType">
+		<xs:annotation>
+			<xs:documentation>Запрос: сведения о нарушителе физическом лице</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="Lastname" type="aod:FIOType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Фамилия нарушителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Firstname" type="aod:FIOType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Имя нарушителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Middlename" type="aod:FIOType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Отчество нарушителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="BirthDate" type="clt_ru:DateCustType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Дата рождения нарушителя</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="EntityType">
+		<xs:annotation>
+			<xs:documentation>Запрос: сведения о нарушителе юридическом лице</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="INN" type="clt_ru:INNIDType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>ИНН юридического лица</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="KPP" type="clt_ru:KPPCodeType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>КПП юридического лица</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="FIOType">
+		<xs:annotation>
+			<xs:documentation>Тип для хранения ФИО. Ограничен 100 символами. Текстовый</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:token">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="100"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DocumentNumberType">
+		<xs:annotation>
+			<xs:documentation>Серия и номер представляемого документа. До 100 символов. Текстовый</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:token">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="100"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="FreeText2000Type">
+		<xs:annotation>
+			<xs:documentation>Текстовая строка. До 2000 символов</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="2000"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>
